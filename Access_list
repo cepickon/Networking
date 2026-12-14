@@ -1,8 +1,9 @@
 ip access_list extended VLAN20_OUT
-deny ip 192.168.20.0 0.0.0.255 192.168.10 0.0.0.255
+deny ip 192.168.20.0 0.0.0.255 192.168.10 0.0.0.255 //deny access from vlan10 to vlan20
 permit ip any any
 5 permit icmp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 echo-reply //enable icmp
 6 permit tcp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 established //enable tcp
+15 deny ip host 192.168.20.10 192.168.99.0 0.0.0.255 //deny acces for specific host
 exit
 interface g0/0.10
 ip access-group VLAN20_OUT out
